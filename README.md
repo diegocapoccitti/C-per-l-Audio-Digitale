@@ -1,4 +1,4 @@
-# Programmare il suono – Esempi del libro
+# Programmare il suono. Esempi del libro
 
 Codice sorgente degli esempi e delle soluzioni degli esercizi del libro
 **"Programmare il suono: Creazione di Effetti Audio con C++, JUCE e MaxMSP (Gen~/RNBO~)"**

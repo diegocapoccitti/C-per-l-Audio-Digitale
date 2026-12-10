@@ -10,7 +10,7 @@ Breve descrizione (una o due frasi): che cosa fa il plugin e a chi è rivolto.
 ## Parametri
 | ID | Nome | Range | Default | Unità |
 |----|------|-------|---------|-------|
-| `freq_hp` | HP freq | 20 – 20000 | 20 | Hz |
+| `freq_hp` | HP freq | 20-20000 | 20 | Hz |
 | ... | | | | |
 
 ## Compilazione

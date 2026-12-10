@@ -1,4 +1,4 @@
-# Capitolo 9 – Modelli di richiesta (prompt) per l'assistente IA
+# Capitolo 9. Modelli di richiesta (prompt) per l'assistente IA
 
 Copiare il modello, sostituire le parti tra `< >` e incollare sempre il codice
 e i messaggi di errore **completi**. Non incollare mai password, chiavi di

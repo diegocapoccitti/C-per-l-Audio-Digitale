@@ -1,4 +1,4 @@
-# Capitolo 9 – Checklist per la revisione del codice proposto dall'IA
+# Capitolo 9. Checklist per la revisione del codice proposto dall'IA
 
 Da usare PRIMA di inserire nel progetto codice generato da un assistente IA.
 

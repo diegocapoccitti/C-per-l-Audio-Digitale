@@ -1,4 +1,4 @@
-# Capitolo 9 – Programmare con l'intelligenza artificiale
+# Capitolo 9. Programmare con l'intelligenza artificiale
 
 | Cartella | Paragrafo | Contenuto | Come si usa |
 |---|---|---|---|
