@@ -1,0 +1,16 @@
+errato.cpp:28:50: error: 'override' specifier is not allowed outside a class definition
+   28 | void Gain::parametroCambiato (float nuovoValore) override
+      |                                                  ^~~~~~~~
+errato.cpp:36:5: error: 'this' argument to member function 'aggiornaMeter' has type 'const Processore', but function is not marked const
+   36 |     aggiornaMeter();
+      |     ^~~~~~~~~~~~~
+errato.cpp:17:10: note: 'aggiornaMeter' declared here
+   17 |     void aggiornaMeter() {}
+      |          ^
+errato.cpp:46:5: error: no matching function for call to 'perform'
+   46 |     perform (canali, canali, 512);
+      |     ^~~~~~~
+errato.cpp:8:6: note: candidate function not viable: no known conversion from 'float *[2]' to 't_sample **' (aka 'double **') for 1st argument
+    8 | void perform (t_sample** ins, t_sample** outs, long n) { (void) ins; (void) outs; (void) n; }
+      |      ^        ~~~~~~~~~~~~~~
+3 errors generated.

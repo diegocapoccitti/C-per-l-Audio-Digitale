@@ -1,0 +1,19 @@
+errato.cpp:28:50: error: virt-specifiers in 'parametroCambiato' not allowed outside a class definition
+   28 | void Gain::parametroCambiato (float nuovoValore) override
+      |                                                  ^~~~~~~~
+errato.cpp: In member function 'float Processore::getLivello() const':
+errato.cpp:36:18: error: passing 'const Processore' as 'this' argument discards qualifiers [-fpermissive]
+   36 |     aggiornaMeter();
+      |     ~~~~~~~~~~~~~^~
+errato.cpp:17:10: note:   in call to 'void Processore::aggiornaMeter()'
+   17 |     void aggiornaMeter() {}
+      |          ^~~~~~~~~~~~~
+errato.cpp: In function 'int main()':
+errato.cpp:46:14: error: cannot convert 'float**' to 't_sample**' {aka 'double**'}
+   46 |     perform (canali, canali, 512);
+      |              ^~~~~~
+      |              |
+      |              float**
+errato.cpp:8:26: note:   initializing argument 1 of 'void perform(t_sample**, t_sample**, long int)'
+    8 | void perform (t_sample** ins, t_sample** outs, long n) { (void) ins; (void) outs; (void) n; }
+      |               ~~~~~~~~~~~^~~
