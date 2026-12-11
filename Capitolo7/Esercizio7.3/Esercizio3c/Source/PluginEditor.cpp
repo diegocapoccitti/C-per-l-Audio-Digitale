@@ -54,11 +54,11 @@ void Esercizio3AudioProcessorEditor::paint (juce::Graphics& g)
     
     //Scrivi intestazione Plugin
     g.setColour(juce::Colours::white);
-    g.setFont(20);
+    g.setFont (juce::FontOptions (20.0f));
     g.drawText("Esercizio 3", 0, 10, getWidth(), 40, juce::Justification::centred);
     
     //Cambia la grandezza del font
-    g.setFont(15);
+    g.setFont (juce::FontOptions (15.0f));
     //testo pulsante bypass
     g.drawFittedText("Bypass", bypassButton.getX() -80, bypassButton.getY(), 100, 20, juce::Justification::centred, 1);
     //testo pulsante freq

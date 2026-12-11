@@ -48,10 +48,10 @@ void Esercizio1AudioProcessorEditor::paint (juce::Graphics& g)
     
     //Scrivi intestazione Plugin
     g.setColour(juce::Colours::white);
-    g.setFont(20);
+    g.setFont (juce::FontOptions (20.0f));
     g.drawText("Esercizio 1", 0, 10, getWidth(), 40, juce::Justification::centred);
     
-    g.setFont(15);
+    g.setFont (juce::FontOptions (15.0f));
     g.drawFittedText("dB Noise", volKnob.getX(), volKnob.getY()-20, volKnob.getWidth(), 20, juce::Justification::centred, 1);
 }
 

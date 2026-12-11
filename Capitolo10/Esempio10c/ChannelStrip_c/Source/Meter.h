@@ -57,7 +57,7 @@ class Meter : public juce::Component
         }
             
         //Tacche
-        g.setFont(10);
+        g.setFont (juce::FontOptions (10.0f));
         
         for (int i = 0; i < 43; ++i)
         {
