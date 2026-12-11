@@ -91,6 +91,18 @@ struct GenHandler
         biquadStereo::setparameter(m_cself, ParamEnum[paramID], (t_sample)in_paramValue, NULL);
     }
     
+    //Imposta i cinque coefficienti del filtro biquadratico usando gli indici
+    //dei parametri della patch (a0 = 0, a1 = 1, a2 = 2, b1 = 3, b2 = 4):
+    //nessuna stringa da creare, quindi nessuna allocazione nel thread audio
+    void setCoefficients(float a0, float a1, float a2, float b1, float b2)
+    {
+        biquadStereo::setparameter(m_cself, 0, (t_sample)a0, NULL);
+        biquadStereo::setparameter(m_cself, 1, (t_sample)a1, NULL);
+        biquadStereo::setparameter(m_cself, 2, (t_sample)a2, NULL);
+        biquadStereo::setparameter(m_cself, 3, (t_sample)b1, NULL);
+        biquadStereo::setparameter(m_cself, 4, (t_sample)b2, NULL);
+    }
+    
     int getNumParameters ()
     {
         return biquadStereo::num_params();

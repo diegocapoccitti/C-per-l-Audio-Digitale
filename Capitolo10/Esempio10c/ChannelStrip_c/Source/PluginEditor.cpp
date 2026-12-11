@@ -20,7 +20,7 @@ ChannelStripAudioProcessorEditor::ChannelStripAudioProcessorEditor (ChannelStrip
     createSlider(freqHpKnob, freqHpAtt, "freq_hp", " Hz");
     createSlider(freqBellKnob, freqBellAtt, "freq_bell", " Hz");
     createSlider(qBellKnob, qBellAtt, "q_bell", "");
-    createSlider(gainBellKnob, gainBellAtt, "gain_bell", " Linear");
+    createSlider(gainBellKnob, gainBellAtt, "gain_bell", " dB");
     createSlider(freqLpKnob, freqLpAtt, "freq_lp", " Hz");
     
     //Compressore

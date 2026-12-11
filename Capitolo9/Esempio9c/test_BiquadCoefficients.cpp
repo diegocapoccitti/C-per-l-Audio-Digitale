@@ -17,7 +17,9 @@ static void verifica (const char* nome, double ottenuto, double atteso, double t
     if (! ok) ++errori;
 }
 
-// --- Codice ORIGINALE del Capitolo 10 (copiato da parameterChanged) ---
+// --- Codice ORIGINALE del Capitolo 10 (copiato dal paragrafo 10.5) ---
+// Nel Capitolo 10 il guadagno del bell è in dB: il guadagno lineare usato qui
+// corrisponde a 10^(dB/20), quindi sqrt(gain) = 10^(dB/40).
 static BiquadCoefficients originaleHP (float hpFreq, double sr)
 {
     float omega = hpFreq * 6.28318530717958647692f / (float) sr;

@@ -56,7 +56,7 @@ namespace biquad
         return c;
     }
 
-    // Filtro bell (peaking): guadagno lineare, come il parametro "gain_bell"
+    // Filtro bell (peaking): guadagno lineare (il parametro "gain_bell" del Capitolo 10 è in dB)
     inline BiquadCoefficients bell (float freq, float guadagnoLineare, float q, double sampleRate)
     {
         const auto [cs, alpha] = calcolaIntermedi (freq, q, sampleRate);
@@ -72,18 +72,15 @@ namespace biquad
     }
 }
 
-/*  Uso in PluginProcessor::parameterChanged() del Capitolo 10 (esempio):
+/*  Uso nel Capitolo 10 (esempio): le funzioni che aggiornano i filtri, chiamate
+    nel thread audio all'inizio di processBlock(), si riducono a due righe.
 
-    template <typename GenObject>
-    static void inviaCoefficienti (GenObject& filtro, const BiquadCoefficients& c)
+    void ChannelStripAudioProcessor::updateHighPass()
     {
-        filtro.setParameter ("a0", c.a0);
-        filtro.setParameter ("a1", c.a1);
-        filtro.setParameter ("a2", c.a2);
-        filtro.setParameter ("b1", c.b1);
-        filtro.setParameter ("b2", c.b2);
+        const auto c = biquad::passaAlto (*parameters.getRawParameterValue ("freq_hp"), getSampleRate());
+        hpObj.setCoefficients (c.a0, c.a1, c.a2, c.b1, c.b2);
     }
 
-    if (parameterID == "freq_hp")
-        inviaCoefficienti (hpObj, biquad::passaAlto (newValue, getSampleRate()));
+    Per il bell il parametro "gain_bell" è in dB: va convertito in guadagno lineare
+    con juce::Decibels::decibelsToGain() prima di chiamare biquad::bell().
 */

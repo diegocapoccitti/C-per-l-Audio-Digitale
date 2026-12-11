@@ -78,13 +78,26 @@ private:
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
     void updateAllParameters();
     
+    //Ricalcolo dei coefficienti dei filtri (nel thread audio)
+    void updateHighPass();
+    void updateBell();
+    void updateLowPass();
+    
     //Variabili patch di gen~ e rnbo~
     GenHandler hpObj, bellObj, lpObj;
     RNBOcodeHandler compressorObj;
     
-    //Bypass e Gain
-    bool bypassVal  { false };
-    float gainVal   { 1.0f };
+    //Filtri da ricalcolare: scritti in parameterChanged(), letti in processBlock()
+    std::atomic<bool> hpChanged   { true };
+    std::atomic<bool> bellChanged { true };
+    std::atomic<bool> lpChanged   { true };
+    
+    //Bypass e Gain, condivisi tra thread
+    std::atomic<bool> bypassVal { false };
+    std::atomic<float> gainVal  { 1.0f };
+    
+    //Rampa del guadagno d'uscita (usata solo nel thread audio)
+    juce::SmoothedValue<float> gainSmoothed;
     
     //Variabili picchi thread-safe
     std::atomic<float> peakLevelIn { 0.0f };

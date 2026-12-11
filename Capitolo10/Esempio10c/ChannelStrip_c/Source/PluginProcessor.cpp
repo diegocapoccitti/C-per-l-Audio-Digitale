@@ -68,7 +68,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout ChannelStripAudioProcessor::
     params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("freq_bell", 1), "Freq_bell", juce::NormalisableRange<float>(20.0f, 20000.0f, step, skewfactor), 1000.f, "Hz"));
     
     // Definizione del parametro gain filtro Bell
-    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("gain_bell", 1), "Gain_bell", juce::NormalisableRange<float>(0.01f, 20.0f, step, skewfactor), 1.f));
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("gain_bell", 1), "Gain_bell", juce::NormalisableRange<float>(-24.0f, 24.0f, step, 1.f), 0.f, "dB"));
     
     // Definizione del parametro Q filtro Bell
     params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("q_bell", 1), "Q_bell", juce::NormalisableRange<float>(0.01f, 50.0f, step, skewfactor), 1.f));
@@ -105,93 +105,24 @@ juce::AudioProcessorValueTreeState::ParameterLayout ChannelStripAudioProcessor::
 
 void ChannelStripAudioProcessor::parameterChanged(const juce::String& parameterID, float newValue)
 {
+    //Filtri: segnaliamo soltanto che i coefficienti vanno ricalcolati.
+    //Il calcolo avverrà nel thread audio, all'inizio di processBlock()
     if (parameterID == "freq_hp")
     {
-        //Recupera il valore del parametro
-        float hpFreq = *parameters.getRawParameterValue("freq_hp");
-        
-        //Calcola i coefficienti
-        float omega = hpFreq * juce::MathConstants<float>::twoPi /getSampleRate();
-        float sn = std::sin(omega);
-        float cs = std::cos(omega);
-        float q = 1.f; //Fattore Q fissato a 1
-        float alpha  = sn *0.5/ q;
-        
-        float b0 = 1.f/(1.f + alpha);
-        float a2 = ((1.f + cs) * 0.5f) * b0;
-        float a0 = a2;
-        float a1 = -(1.f + cs) * b0;
-        float b1 = (-2.f * cs) * b0;
-        float b2 = (1.f - alpha) * b0;
-        
-        //Aggiorna i parametri interni
-        hpObj.setParameter("a0", a0);
-        hpObj.setParameter("a1", a1);
-        hpObj.setParameter("a2", a2);
-        hpObj.setParameter("b1", b1);
-        hpObj.setParameter("b2", b2);
+        hpChanged = true;
     }
     
     if (parameterID == "freq_bell" || parameterID == "gain_bell" || parameterID == "q_bell")
     {
-        //Recupera i valori del filtro
-        float bellFreq = *parameters.getRawParameterValue("freq_bell");
-        float bellGain = *parameters.getRawParameterValue("gain_bell");
-        float bellQ = *parameters.getRawParameterValue("q_bell");
-        
-        //Calcola i coefficienti
-        float omega = bellFreq * juce::MathConstants<float>::twoPi /getSampleRate();
-        float sn = std::sin(omega);
-        float cs = std::cos(omega);
-        float q = bellQ; //Fattore Q
-        float alpha  = sn *0.5/ q;
-        
-        float A = sqrt(bellGain);
-        float one_over_A = 1.f/A;
-        
-        float b0 = 1.f/(1.f + alpha*one_over_A);
-        float a0 = (1.f + alpha*A) * b0;
-        float b1 = (-2.f * cs) * b0;
-        float a1 = b1;
-        float a2 = (1.f - alpha*A) * b0;
-        float b2 = (1.f - alpha*one_over_A) * b0;
-        
-        //Aggiorna i parametri interni
-        bellObj.setParameter("a0", a0);
-        bellObj.setParameter("a1", a1);
-        bellObj.setParameter("a2", a2);
-        bellObj.setParameter("b1", b1);
-        bellObj.setParameter("b2", b2);
+        bellChanged = true;
     }
     
     if (parameterID == "freq_lp")
     {
-        //Recupera il valore del parametro
-        float lpFreq = *parameters.getRawParameterValue("freq_lp");
-        
-        //Calcola i coefficienti
-        float omega = lpFreq * juce::MathConstants<float>::twoPi /getSampleRate();
-        float sn = std::sin(omega);
-        float cs = std::cos(omega);
-        float q = 1.f; //Fattore Q pari a 1
-        float one_over_Q = 1.f/q;
-        float alpha = sn * 0.5 * one_over_Q;
-        
-        float b0 = 1.f/(1.f + alpha);
-        float a2 = ((1.f - cs) * 0.5f) * b0;
-        float a0 = a2;
-        float a1 = (1.f - cs) * b0;
-        float b1 = (-2.f * cs) * b0;
-        float b2 = (1.f - alpha) * b0;
-        
-        //Aggiorna i parametri interni
-        lpObj.setParameter("a0", a0);
-        lpObj.setParameter("a1", a1);
-        lpObj.setParameter("a2", a2);
-        lpObj.setParameter("b1", b1);
-        lpObj.setParameter("b2", b2);
+        lpChanged = true;
     }
     
+    //Compressore: rnbo~ mette in coda il nuovo valore e lo applica nel thread audio
     if (parameterID == "parallel_mix" || parameterID == "input_gain" || parameterID == "threshold" || parameterID == "ratio" || parameterID == "attack" || parameterID == "release")
     {
         compressorObj.setParameter(parameterID, newValue);
@@ -199,13 +130,88 @@ void ChannelStripAudioProcessor::parameterChanged(const juce::String& parameterI
     
     if (parameterID == "bypass")
     {
-        bypassVal = newValue;
+        bypassVal = newValue > 0.5f;
     }
     
     if (parameterID == "output_gain")
     {
         gainVal = juce::Decibels::decibelsToGain(newValue);
     }
+}
+
+void ChannelStripAudioProcessor::updateHighPass()
+{
+    //Recupera il valore del parametro
+    float hpFreq = *parameters.getRawParameterValue("freq_hp");
+    
+    //Calcola i coefficienti
+    float omega = hpFreq * juce::MathConstants<float>::twoPi /getSampleRate();
+    float sn = std::sin(omega);
+    float cs = std::cos(omega);
+    float q = 1.f; //Fattore Q fissato a 1
+    float alpha  = sn *0.5/ q;
+    
+    float b0 = 1.f/(1.f + alpha);
+    float a2 = ((1.f + cs) * 0.5f) * b0;
+    float a0 = a2;
+    float a1 = -(1.f + cs) * b0;
+    float b1 = (-2.f * cs) * b0;
+    float b2 = (1.f - alpha) * b0;
+    
+    //Aggiorna i parametri interni
+    hpObj.setCoefficients(a0, a1, a2, b1, b2);
+}
+
+void ChannelStripAudioProcessor::updateBell()
+{
+    //Recupera i valori del filtro
+    float bellFreq = *parameters.getRawParameterValue("freq_bell");
+    float bellGainDb = *parameters.getRawParameterValue("gain_bell");
+    float bellQ = *parameters.getRawParameterValue("q_bell");
+    
+    //Calcola i coefficienti
+    float omega = bellFreq * juce::MathConstants<float>::twoPi /getSampleRate();
+    float sn = std::sin(omega);
+    float cs = std::cos(omega);
+    float q = bellQ; //Fattore Q
+    float alpha  = sn *0.5/ q;
+    
+    float A = std::pow(10.f, bellGainDb / 40.f); //Radice quadrata del guadagno lineare
+    float one_over_A = 1.f/A;
+    
+    float b0 = 1.f/(1.f + alpha*one_over_A);
+    float a0 = (1.f + alpha*A) * b0;
+    float b1 = (-2.f * cs) * b0;
+    float a1 = b1;
+    float a2 = (1.f - alpha*A) * b0;
+    float b2 = (1.f - alpha*one_over_A) * b0;
+    
+    //Aggiorna i parametri interni
+    bellObj.setCoefficients(a0, a1, a2, b1, b2);
+}
+
+void ChannelStripAudioProcessor::updateLowPass()
+{
+    //Recupera il valore del parametro
+    float lpFreq = *parameters.getRawParameterValue("freq_lp");
+    
+    //Calcola i coefficienti
+    float omega = lpFreq * juce::MathConstants<float>::twoPi /getSampleRate();
+    float sn = std::sin(omega);
+    float cs = std::cos(omega);
+    float q = 1.f; //Fattore Q pari a 1
+    float one_over_Q = 1.f/q;
+    float alpha = sn * 0.5 * one_over_Q;
+    
+    float b0 = 1.f/(1.f + alpha);
+    float a2 = ((1.f - cs) * 0.5f) * b0;
+    float a0 = a2;
+    float a1 = (1.f - cs) * b0;
+    float b1 = (-2.f * cs) * b0;
+    float b2 = (1.f - alpha) * b0;
+    
+    //Aggiorna i parametri interni
+    lpObj.setCoefficients(a0, a1, a2, b1, b2);
 }
 
 void ChannelStripAudioProcessor::updateAllParameters()
@@ -284,8 +290,13 @@ void ChannelStripAudioProcessor::prepareToPlay (double sampleRate, int samplesPe
     lpObj.prepareGen(sampleRate, samplesPerBlock);
     compressorObj.prepareToPlay(sampleRate, samplesPerBlock);
 
-    // Ricalcola tutti i coefficienti con il nuovo sample rate
+    //Aggiorna tutti i parametri: i coefficienti dei filtri saranno ricalcolati
+    //con il nuovo sample rate all'inizio del prossimo processBlock()
     updateAllParameters();
+    
+    //Rampa del guadagno d'uscita: 20 ms
+    gainSmoothed.reset(sampleRate, 0.02);
+    gainSmoothed.setCurrentAndTargetValue(gainVal);
 }
 
 void ChannelStripAudioProcessor::releaseResources()
@@ -303,6 +314,16 @@ bool ChannelStripAudioProcessor::isBusesLayoutSupported (const BusesLayout& layo
 
 void ChannelStripAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midiMessages)
 {
+    juce::ScopedNoDenormals noDenormals;
+    
+    //Coefficienti dei filtri: ricalcolati qui, nel thread audio, solo se un parametro è cambiato
+    if (hpChanged.exchange(false))
+        updateHighPass();
+    if (bellChanged.exchange(false))
+        updateBell();
+    if (lpChanged.exchange(false))
+        updateLowPass();
+    
     // Duplicazione del canale mono in stereo, se necessario
     if (getTotalNumInputChannels() == 1 && buffer.getNumChannels() > 1)
         buffer.copyFrom(1, 0, buffer, 0, 0, buffer.getNumSamples()); 
@@ -337,8 +358,16 @@ void ChannelStripAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer,
     //Compressore
     compressorObj.process(buffer);
     
-    //Out Gain
-    buffer.applyGain(gainVal);
+    //Out Gain con rampa (paragrafo 9.8)
+    gainSmoothed.setTargetValue(gainVal);
+    const int numSamples = buffer.getNumSamples();
+    const float startGain = gainSmoothed.getCurrentValue();
+    const float endGain = gainSmoothed.skip(numSamples);
+    
+    if (startGain == endGain)
+        buffer.applyGain(endGain);
+    else
+        buffer.applyGainRamp(0, numSamples, startGain, endGain);
     
  //================================
     //Peak Meter OUT
