@@ -52,14 +52,14 @@ public:
 // Classe derivata Distorsione
 class Distorsione : public EffettoAudio {
 public:
-    int intensità;
+    int intensita;
 
-    // Costruttore che inizializza intensità
-    Distorsione(int i) : EffettoAudio("Distorsione"), intensità(i) {}
+    // Costruttore che inizializza intensita
+    Distorsione(int i) : EffettoAudio("Distorsione"), intensita(i) {}
 
     // Sovrascrive il metodo applicaEffetto
     void applicaEffetto() override {
-        std::cout << "Sto applicando la distorsione con intensità " << intensità << "." << std::endl;
+        std::cout << "Sto applicando la distorsione con intensità " << intensita << "." << std::endl;
     }
 };
 

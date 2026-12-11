@@ -11,8 +11,8 @@ che corrisponde al percorso della cartella in questa repository.
 
 | Cartella | Contenuto | Requisiti |
 |---|---|---|
-| `Capitolo2/` | Esempi 2a–2y: basi del C++ (file `.h`, l'Esempio 2h è un piccolo progetto con più file) | Compilatore C++ |
-| `Capitolo3/` | Esempi 3a–3h: programmazione a oggetti | Compilatore C++ |
+| `Capitolo2/` | Esempi 2a–2y: basi del C++ (un file `.cpp` per esempio; l'Esempio 2h è un piccolo progetto con più file) | Compilatore C++ |
+| `Capitolo3/` | Esempi 3a–3h: programmazione a oggetti; Esempio 3i: mini-progetto che applica guadagno e fade a un file WAV | Compilatore C++ |
 | `Capitolo5/` | Esempio 5a (plugin "TEST"), soluzioni degli Esercizi 5.1–5.3 | JUCE + Projucer |
 | `Capitolo6/` | Esempio 6a (parametri e APVTS), Esempio 6b (listener e `std::atomic`), soluzioni degli Esercizi 6.1–6.3 | JUCE + Projucer |
 | `Capitolo7/` | Esempi 7a–7g (controlli grafici, animazione, GUI del plugin "TEST"), soluzioni degli Esercizi 7.1–7.3 | JUCE + Projucer |
@@ -37,6 +37,22 @@ proposta di aggiungere i moduli mancanti.
 3. Fare clic su *Save Project and Open in IDE* (Xcode o Visual Studio) e compilare.
 
 Le cartelle `Builds/` e `JuceLibraryCode/` vengono rigenerate da Projucer e non sono incluse nella repository.
+
+## Come compilare gli esempi dei Capitoli 2 e 3
+Ogni esempio è un programma completo: si apre in un progetto *Command Line Tool* (Xcode) o *Console
+Application* (Visual Studio), oppure si compila dal terminale:
+```
+cd Capitolo2
+clang++ -std=c++17 Esempio2f.cpp -o Esempio2f && ./Esempio2f
+```
+Gli esempi formati da più file si compilano insieme:
+```
+cd Capitolo3/Esempio3i
+clang++ -std=c++17 main.cpp FileWav.cpp -o Esempio3i && ./Esempio3i ingresso.wav uscita.wav
+```
+Su Windows, con Visual Studio, si aggiungono tutti i file `.cpp` allo stesso progetto. Il file
+`ingresso.wav` dell'Esempio 3i (2 secondi, stereo, 16 bit) serve per la prova; si può usare qualunque WAV
+PCM a 16 bit.
 
 ## Come compilare gli esempi del Capitolo 9 (senza JUCE)
 ```
