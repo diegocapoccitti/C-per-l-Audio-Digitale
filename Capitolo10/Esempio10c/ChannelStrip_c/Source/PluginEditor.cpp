@@ -25,7 +25,7 @@ ChannelStripAudioProcessorEditor::ChannelStripAudioProcessorEditor (ChannelStrip
     
     //Compressore
     createSlider(paralMixKnob, paralMixAtt, "parallel_mix", "");
-    createSlider(inputGainKnob, inputGainAtt, "input_gain", " Linear");
+    createSlider(inputGainKnob, inputGainAtt, "input_gain", " dB");
     createSlider(threshKnob, threshAtt, "threshold", " dB");
     createSlider(ratioKnob, ratioAtt, "ratio", ":1");
     createSlider(attackKnob, attackAtt, "attack", " ms");

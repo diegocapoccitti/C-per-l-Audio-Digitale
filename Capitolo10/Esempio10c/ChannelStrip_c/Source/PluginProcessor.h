@@ -61,16 +61,13 @@ public:
     
     float getAndResetPeakLevelIn()
     {
-        float levelIn = peakLevelIn.load();
-        peakLevelIn.store(0.f);
-        return levelIn;
+        //Legge il picco e lo azzera in un'unica operazione atomica
+        return peakLevelIn.exchange(0.f);
     }
     
     float getAndResetPeakLevelOut()
     {
-        float levelOut = peakLevelOut.load();
-        peakLevelOut.store(0.f);
-        return levelOut;
+        return peakLevelOut.exchange(0.f);
     }
 
 private:
