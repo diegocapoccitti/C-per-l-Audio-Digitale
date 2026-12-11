@@ -1,10 +1,11 @@
 // Capitolo 9 - Esempio 9e
 // Versione corretta e verificata del processBlock proposto dall'IA.
-// Da inserire nel progetto "TEST" del Capitolo 7 (Esempio7g), al posto delle funzioni esistenti.
+// È la stessa soluzione della seconda versione del plugin "TEST" (Capitolo 6, Esempio6b, paragrafo 6.4):
+// listener, std::atomic e rampa.
 //
 // In PluginProcessor.h (sezione privata):
 //     std::atomic<float> targetGain { 1.0f };            // scritto in parameterChanged(), letto nel thread audio
-//     juce::SmoothedValue<float> gainSmoothed;           // rampa contro lo "zipper noise" (Capitolo 6)
+//     juce::SmoothedValue<float> gainSmoothed;           // rampa contro lo "zipper noise" (paragrafo 6.4)
 //     std::atomic<float> outputLevel { 0.0f };           // letto dall'editor per il meter (Capitolo 7)
 
 void TESTAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)

@@ -14,7 +14,7 @@
 //==============================================================================
 /**
 */
-class Esercizio2AudioProcessorEditor  : public juce::AudioProcessorEditor, public juce::Timer
+class Esercizio2AudioProcessorEditor  : public juce::AudioProcessorEditor
 
 
 {
@@ -22,7 +22,6 @@ public:
     Esercizio2AudioProcessorEditor (Esercizio2AudioProcessor&);
     ~Esercizio2AudioProcessorEditor() override;
     
-    void timerCallback() override;
 
     //==============================================================================
     void paint (juce::Graphics&) override;

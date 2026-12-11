@@ -13,7 +13,7 @@
 //==============================================================================
 /**
 */
-class TESTAudioProcessor  : public juce::AudioProcessor, public juce::AudioProcessorValueTreeState::Listener
+class TESTAudioProcessor  : public juce::AudioProcessor
 
 {
 public:
@@ -24,9 +24,6 @@ public:
     // Dichiarazione dell’APVTS
     juce::AudioProcessorValueTreeState parameters;
     
-    //dichiarazione funzione del Listener
-    void parameterChanged(const juce::String& parameterID, float     newValue) override;
-
 
     //==============================================================================
     void prepareToPlay (double sampleRate, int samplesPerBlock) override;
@@ -63,8 +60,10 @@ public:
 
 private:
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
-    float level = -6.0f;
-    float mult = 0.f;
+    // Puntatore al valore del parametro "gain" (in dB), letto nel thread audio
+    std::atomic<float>* gainParam = nullptr;
+    // Guadagno lineare con rampa, contro lo zipper noise
+    juce::SmoothedValue<float> gainSmoothed;
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TESTAudioProcessor)
 };

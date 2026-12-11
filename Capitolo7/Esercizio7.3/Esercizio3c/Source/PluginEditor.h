@@ -14,14 +14,13 @@
 //==============================================================================
 /**
 */
-class Esercizio3AudioProcessorEditor  : public juce::AudioProcessorEditor, public juce::Timer
+class Esercizio3AudioProcessorEditor  : public juce::AudioProcessorEditor
 
 {
 public:
     Esercizio3AudioProcessorEditor (Esercizio3AudioProcessor&);
     ~Esercizio3AudioProcessorEditor() override;
     
-    void timerCallback() override;
 
     //==============================================================================
     void paint (juce::Graphics&) override;

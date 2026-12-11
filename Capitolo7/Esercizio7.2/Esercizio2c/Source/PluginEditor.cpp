@@ -19,23 +19,12 @@ Esercizio2AudioProcessorEditor::Esercizio2AudioProcessorEditor (Esercizio2AudioP
     //Attachment Volume
     bypassAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(audioProcessor.parameters, "bypass", bypassButton);
     
-    //Intervallo timer 30 ms
-    startTimer(30);
-    
     //Imposta la finestra principale a 450 px di larghezza e  250 px di altezza
     setSize (450, 250);
 }
 
 Esercizio2AudioProcessorEditor::~Esercizio2AudioProcessorEditor()
 {
-    //ferma il timer a chiusura del plugin
-    stopTimer();
-}
-
-void Esercizio2AudioProcessorEditor::timerCallback()
-{
-    //Ridisegna la finestra con l'intervallo del timer
-    repaint();
 }
 
 //==============================================================================

@@ -62,9 +62,8 @@ private:
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
     //Numero casuale
     juce::Random r;
-    //Variabili
-    float level = -20.0f;
-    float mult = 0.f;
+    //Guadagno lineare: scritto in parameterChanged(), letto nel thread audio
+    std::atomic<float> mult { juce::Decibels::decibelsToGain (-20.0f) };  // valore predefinito di "vol"
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Esercizio1AudioProcessor)
 };

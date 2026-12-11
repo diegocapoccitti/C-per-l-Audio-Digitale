@@ -14,7 +14,7 @@ che corrisponde al percorso della cartella in questa repository.
 | `Capitolo2/` | Esempi 2a–2y: basi del C++ (file `.h`, l'Esempio 2h è un piccolo progetto con più file) | Compilatore C++ |
 | `Capitolo3/` | Esempi 3a–3h: programmazione a oggetti | Compilatore C++ |
 | `Capitolo5/` | Esempio 5a (plugin "TEST"), soluzioni degli Esercizi 5.1–5.3 | JUCE + Projucer |
-| `Capitolo6/` | Esempio 6a (parametri e APVTS), soluzioni degli Esercizi 6.1–6.3 | JUCE + Projucer |
+| `Capitolo6/` | Esempio 6a (parametri e APVTS), Esempio 6b (listener e `std::atomic`), soluzioni degli Esercizi 6.1–6.3 | JUCE + Projucer |
 | `Capitolo7/` | Esempi 7a–7g (controlli grafici, animazione, GUI del plugin "TEST"), soluzioni degli Esercizi 7.1–7.3 | JUCE + Projucer |
 | `Capitolo8/` | Patch 8a (gen~) e 8b (rnbo~), Esempi 8a–8d (integrazione gen~ e rnbo~ in JUCE) | JUCE, Max 9 |
 | `Capitolo9/` | Esempi 9a–9f: programmare con l'intelligenza artificiale (test, revisione del codice, documentazione) | Compilatore C++ (9a–9d), JUCE (9e), documenti Markdown (9f) |

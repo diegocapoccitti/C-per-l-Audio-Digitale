@@ -41,7 +41,7 @@ void Esercizio2AudioProcessor::parameterChanged(const juce::String& parameterID,
 {
     if (parameterID == "bypass")
     {
-        bypassState = newValue;
+        bypassState = newValue > 0.5f;
     }
 }
 

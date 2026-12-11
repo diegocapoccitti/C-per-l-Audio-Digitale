@@ -49,15 +49,14 @@ void Esercizio3AudioProcessor::parameterChanged(const juce::String& parameterID,
 {
     if (parameterID == "bypass")
     {
-        bypassState = newValue;
+        bypassState = newValue > 0.5f;
     }
 
     if (parameterID == "cutoffF")
     {
         cutoffFreq = newValue;
-       // Calcola il coefficiente per il filtro passa-basso di primo ordine
-       coefficient = (2.0f * juce::MathConstants<float>::pi * cutoffFreq) /
-        (2.0f * juce::MathConstants<float>::pi * cutoffFreq + getSampleRate());
+        // Il coefficiente non si calcola qui: segnaliamo al thread audio che va aggiornato
+        coefficientChanged = true;
     }
 }
 
@@ -111,9 +110,9 @@ void Esercizio3AudioProcessor::changeProgramName (int index, const juce::String&
 //==============================================================================
 void Esercizio3AudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
-    // Calcola il coefficiente per il filtro passa-basso di primo ordine
-    coefficient = (2.0f * juce::MathConstants<float>::pi * cutoffFreq) /
-                  (2.0f * juce::MathConstants<float>::pi * cutoffFreq + sampleRate);
+    juce::ignoreUnused (sampleRate, samplesPerBlock);
+    // Con un nuovo sample rate il coefficiente va ricalcolato
+    coefficientChanged = true;
 }
 
 void Esercizio3AudioProcessor::releaseResources()
@@ -133,7 +132,16 @@ void Esercizio3AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, j
 {
     //Se il bypass è attivo il codice di processBlock si fermerà qui
     if (bypassState) return;
-    
+
+    // Se la frequenza di taglio è cambiata, ricalcola il coefficiente (al massimo una volta per blocco)
+    if (coefficientChanged.exchange (false))
+    {
+        const float fc = cutoffFreq.load();
+        // Calcola il coefficiente per il filtro passa-basso di primo ordine
+        coefficient = (2.0f * juce::MathConstants<float>::pi * fc) /
+                      (2.0f * juce::MathConstants<float>::pi * fc + (float) getSampleRate());
+    }
+
     const int numChannels = buffer.getNumChannels();
     const int numSamples = buffer.getNumSamples();
 

@@ -21,23 +21,12 @@ Esercizio1AudioProcessorEditor::Esercizio1AudioProcessorEditor (Esercizio1AudioP
     //Attachment Volume
     volAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(audioProcessor.parameters, "vol", volKnob);
     
-    //Intervallo timer 30 ms
-    startTimer(30);
-    
     //Imposta la finestra principale a 450 px di larghezza e  250 px di altezza
     setSize (450, 250);
 }
 
 Esercizio1AudioProcessorEditor::~Esercizio1AudioProcessorEditor()
 {
-    //ferma il timer a chiusura del plugin
-    stopTimer();
-}
-
-void Esercizio1AudioProcessorEditor::timerCallback()
-{
-    //Ridisegna la finestra con l'intervallo del timer
-    repaint();
 }
 
 //==============================================================================

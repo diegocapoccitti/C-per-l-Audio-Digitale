@@ -61,10 +61,14 @@ private:
     //funzione per creare parametri
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
     
-    float cutoffFreq = 1000.f;
-    float coefficient;  // Coefficiente del filtro float
+    //Scritti in parameterChanged(), letti nel thread audio
+    std::atomic<float> cutoffFreq { 1000.f };
+    std::atomic<bool> coefficientChanged { true };  // il coefficiente va ricalcolato
+    std::atomic<bool> bypassState { false };        // memorizza parametro bypass
+
+    //Usati solo nel thread audio
+    float coefficient;  // Coefficiente del filtro
     float previousSample[2]; // Valori dei campioni precedenti per i canali (due per stereo)
-    bool bypassState; //memorizza parametro bypass
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Esercizio3AudioProcessor)
 };

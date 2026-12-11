@@ -60,8 +60,8 @@ public:
 private:
     
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
-    //Memorizzazione parametro
-    bool bypassState;
+    //Memorizzazione parametro: scritto in parameterChanged(), letto nel thread audio
+    std::atomic<bool> bypassState { false };
 
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Esercizio2AudioProcessor)

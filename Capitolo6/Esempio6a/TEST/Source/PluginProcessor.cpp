@@ -17,13 +17,12 @@ TESTAudioProcessor::TESTAudioProcessor()
                      parameters(*this, nullptr, juce::Identifier("PARAMS"), createParameterLayout())
                            
 {
-    parameters.addParameterListener("gain", this);
+    // Il puntatore al valore del parametro si chiede una volta sola
+    gainParam = parameters.getRawParameterValue("gain");
 }
 
 TESTAudioProcessor::~TESTAudioProcessor()
 {
-    // Deregistrazione dei listener
-    parameters.removeParameterListener("gain", this);
 }
 
 juce::AudioProcessorValueTreeState::ParameterLayout TESTAudioProcessor::createParameterLayout()
@@ -35,17 +34,6 @@ juce::AudioProcessorValueTreeState::ParameterLayout TESTAudioProcessor::createPa
 params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("gain", 1), "Gain", -60.0f, 12.0f, 0.f));
 
    return { params.begin(), params.end() };
-}
-
-void TESTAudioProcessor::parameterChanged(const juce::String& parameterID, float newValue)
-{
-    if (parameterID == "gain")
-    {
-        level = newValue;
-    // Calcola la magnitudo a partire dal valore in dB di “level” e salva il risultato in "mult"
-            mult = std::pow(10.0f, level / 20.0f);
-    }
-
 }
 
 //==============================================================================
@@ -113,8 +101,11 @@ void TESTAudioProcessor::changeProgramName (int index, const juce::String& newNa
 //==============================================================================
 void TESTAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
-    // Calcola la magnitudo a partire dal valore in dB di “level” e salva il risultato in "mult"
-    mult = std::pow(10.0f, level / 20.0f);
+    juce::ignoreUnused (samplesPerBlock);
+    // Rampa di 20 ms tra un valore del guadagno e il successivo
+    gainSmoothed.reset (sampleRate, 0.02);
+    // Il guadagno parte dal valore attuale del parametro, senza rampa
+    gainSmoothed.setCurrentAndTargetValue (juce::Decibels::decibelsToGain (gainParam->load()));
 }
 
 void TESTAudioProcessor::releaseResources()
@@ -141,15 +132,18 @@ void TESTAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
     const int numChannels = buffer.getNumChannels();
     const int numSamples = buffer.getNumSamples();
 
-    // Applica l'attenuazione di 6 dB a ciascun campione di ogni canale
-    for (int channel = 0; channel < numChannels; ++channel)
-    {
-        float* channelData = buffer.getWritePointer(channel);
+    // Lettura atomica del parametro (in dB) e conversione in guadagno lineare (10^(dB/20)):
+    // è il nuovo valore di arrivo della rampa
+    gainSmoothed.setTargetValue (juce::Decibels::decibelsToGain (gainParam->load()));
 
-        for (int sample = 0; sample < numSamples; ++sample)
-        {
-            channelData[sample] *= mult;  // Riduce il segnale di 6 dB
-        }
+    // La rampa avanza di un passo per campione, uguale per tutti i canali:
+    // per questo il ciclo sui campioni è quello esterno
+    for (int sample = 0; sample < numSamples; ++sample)
+    {
+        const float mult = gainSmoothed.getNextValue();
+
+        for (int channel = 0; channel < numChannels; ++channel)
+            buffer.getWritePointer (channel)[sample] *= mult;
     }
 }
 

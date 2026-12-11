@@ -41,9 +41,8 @@ void Esercizio1AudioProcessor::parameterChanged(const juce::String& parameterID,
 {
     if (parameterID == "vol")
     {
-        level = newValue;
-    // Calcola la magnitudo a partire dal valore in dB di “level” e salva il risultato in "mult"
-        mult = std::pow(10.0f, level / 20.0f);
+        // Converte i dB in guadagno lineare (10^(dB/20)) e lo salva con una scrittura atomica
+        mult = juce::Decibels::decibelsToGain (newValue);
     }
 }
 
@@ -97,8 +96,7 @@ void Esercizio1AudioProcessor::changeProgramName (int index, const juce::String&
 //==============================================================================
 void Esercizio1AudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
-    // Calcola la magnitudo a partire dal valore in dB di “level” e salva il risultato in "mult"
-    mult = std::pow(10.0f, level / 20.0f);
+    juce::ignoreUnused (sampleRate, samplesPerBlock);
 }
 
 void Esercizio1AudioProcessor::releaseResources()
@@ -115,6 +113,9 @@ void Esercizio1AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, j
     // Ottieni il numero di campioni nel buffer
     const int numSamples = buffer.getNumSamples();
 
+    // Una sola lettura atomica del guadagno per tutto il blocco
+    const float gain = mult.load();
+
     // Consideriamo solo il canale 0 perchè il plugin è mono
     float* channelData = buffer.getWritePointer(0);
 
@@ -125,8 +126,8 @@ void Esercizio1AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, j
     // Per ogni campione calcoliamo il valore casuale
         float randNum = r.nextFloat() * 2.f - 1.f;
     
-    //sostituiamo ogni campione con il numero casuale riscalato di -20 dB
-        channelData[sample] = randNum * mult;
+    //sostituiamo ogni campione con il numero casuale riscalato dal volume
+        channelData[sample] = randNum * gain;
      }
 
 }
