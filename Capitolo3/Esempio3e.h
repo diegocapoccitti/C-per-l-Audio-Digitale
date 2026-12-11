@@ -37,5 +37,5 @@ int main()
     synth.suona();  // Output: Sto suonando Sintetizzatore con 49 tasti
     
     std::cout << "Il " << pianoforte.nome << " ha " << pianoforte.numeroTasti << " tasti." << std::endl;
-    std::cout << "La " << chitarra.nome << " ha " << chitarra.numeroTasti << " tasti." << std::endl;
+    std::cout << "Il " << synth.nome << " ha " << synth.numeroTasti << " tasti." << std::endl;
 }

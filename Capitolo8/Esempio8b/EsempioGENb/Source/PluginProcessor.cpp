@@ -18,16 +18,16 @@ EsempioGENAudioProcessor::EsempioGENAudioProcessor()
 parameters(*this, nullptr, juce::Identifier("PARAMS"), createParameterLayout())
 
 {
-    parameters.addParameterListener("dump", this);
-    parameters.addParameterListener("drywet", this);
+    parameters.addParameterListener("damp", this);
+    parameters.addParameterListener("wetdry", this);
     parameters.addParameterListener("delay", this);
 }
 
 EsempioGENAudioProcessor::~EsempioGENAudioProcessor()
 {
     // Deregistrazione dei listener
-    parameters.removeParameterListener("dump", this);
-    parameters.removeParameterListener("drywet", this);
+    parameters.removeParameterListener("damp", this);
+    parameters.removeParameterListener("wetdry", this);
     parameters.removeParameterListener("delay", this);
 }
 
@@ -36,10 +36,10 @@ juce::AudioProcessorValueTreeState::ParameterLayout EsempioGENAudioProcessor::cr
     // creiamo un vettore di unique_ptr<RangedAudioParameter>
     std::vector<std::unique_ptr<juce::RangedAudioParameter>> params;
 
-    // Definizione del parametro di dump
-    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("dump",1), "Dump", 0.0f, 1.0f, 0.25f));
-    // Definizione del parametro di drywet
-    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("drywet",1), "Drywet", 0.0f, 1.0f, 0.5f));
+    // Definizione del parametro di damp
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("damp",1), "Damp", 0.0f, 1.0f, 0.25f));
+    // Definizione del parametro di wetdry
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("wetdry",1), "Wetdry", 0.0f, 1.0f, 0.5f));
     // Definizione del parametro di delay
     params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("delay", 1), "Delay", juce::NormalisableRange<float>(0.0f, 10000.0f, 0.0f, 0.25f), 1000.f)); //skewFactor 0.25
 

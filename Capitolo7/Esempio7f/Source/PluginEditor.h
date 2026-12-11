@@ -21,7 +21,7 @@ public:
 
     ~MovingCircle() override
     {
-        stopTimer(); //Frema il timer all’uscita
+        stopTimer(); //Ferma il timer all’uscita
     }
 
     void timerCallback() override

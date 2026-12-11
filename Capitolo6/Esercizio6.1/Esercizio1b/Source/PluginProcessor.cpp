@@ -125,7 +125,7 @@ void Esercizio1AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, j
     // Per ogni campione calcoliamo il valore casuale
         float randNum = r.nextFloat() * 2.f - 1.f;
     
-    //sostituiamo ogni campione con il numero casuale riscaldato di -20 dB
+    //sostituiamo ogni campione con il numero casuale riscalato di -20 dB
         channelData[sample] = randNum * mult;
      }
 

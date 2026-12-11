@@ -123,9 +123,8 @@ void EsempioRNBOAudioProcessor::releaseResources()
 #ifndef JucePlugin_PreferredChannelConfigurations
 bool EsempioRNBOAudioProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
 {
-    if (layouts.getMainOutputChannelSet() != juce::AudioChannelSet::mono())
-        return false;
-
+    if (layouts.getMainInputChannelSet() != juce::AudioChannelSet::mono()) return false;
+    if (layouts.getMainOutputChannelSet() != juce::AudioChannelSet::mono()) return false;
     return true;
 }
 #endif

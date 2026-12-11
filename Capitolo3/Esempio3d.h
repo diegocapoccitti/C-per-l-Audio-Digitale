@@ -4,35 +4,35 @@ class Chitarra {
 private:
     std::string modello;
     std::string tipo; // Acustica, Elettrica, Classica, ecc.
-    int numeroDiCord;
+    int numeroDiCorde;
 
 public:
     // Costruttore di default
     Chitarra() {
         modello = "Modello sconosciuto";
         tipo = "Tipo sconosciuto";
-        numeroDiCord = 6; // Valore predefinito per le chitarre standard
+        numeroDiCorde = 6; // Valore predefinito per le chitarre standard
     }
 
     // Costruttore parametrizzato
-    Chitarra(std::string m, std::string t, int cord) {
+    Chitarra(std::string m, std::string t, int corde) {
         modello = m;
         tipo = t;
-        numeroDiCord = cord;
+        numeroDiCorde = corde;
     }
 
     // Un altro costruttore parametrizzato per chitarre acustiche
-    Chitarra(std::string m, int cord) {
+    Chitarra(std::string m, int corde) {
         modello = m;
         tipo = "Acustica"; // Imposta il tipo come acustica
-        numeroDiCord = cord;
+        numeroDiCorde = corde;
     }
 
     // Metodo per visualizzare le informazioni sulla chitarra
     void mostraInfo() {
         std::cout << "Modello: " << modello
                   << ", Tipo: " << tipo
-                  << ", Numero di corde: " << numeroDiCord << std::endl;
+                  << ", Numero di corde: " << numeroDiCorde << std::endl;
     }
 };
 

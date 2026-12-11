@@ -131,7 +131,7 @@ bool Esercizio3AudioProcessor::isBusesLayoutSupported (const BusesLayout& layout
 
 void Esercizio3AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midiMessages)
 {
-    //Se il bypass è attivo il codice di processBlock si fermerà quiQ
+    //Se il bypass è attivo il codice di processBlock si fermerà qui
     if (bypassState) return;
     
     const int numChannels = buffer.getNumChannels();
