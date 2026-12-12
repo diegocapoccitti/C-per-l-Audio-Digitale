@@ -26,6 +26,19 @@ Le soluzioni degli esercizi dei paragrafi 1.6, 4.8 e 8.7 e dell'esercizio 3 del 
 gli esercizi del paragrafo 9.11 si svolgono con un assistente IA e non hanno una soluzione unica.
 La Patch 10b corrisponde all'esempio `simple-compressor.maxpat` distribuito con Max (Help → Examples).
 
+## Corrispondenza tra cartelle e paragrafi del libro
+
+| Capitolo | Cartelle e paragrafi |
+|---|---|
+| 2 | 2a e 2b: 2.4; 2c–2f e 2z: 2.5; 2g: 2.6; 2h e 2i–2p: 2.7; 2q–2t: 2.8; 2u e 2v: 2.9; 2w, 2x e 2y: 2.11 (soluzioni degli esercizi) |
+| 3 | 3a, 3b e 3c: 3.1; 3d e 3e: 3.3; 3f: 3.4; 3g: 3.5; 3i: 3.6 (mini-progetto WAV); 3h: 3.7 (soluzione dell'esercizio) |
+| 5 | Esempio5a: 5.5; Esercizio5.1–5.3: 5.6 |
+| 6 | Esempio6a ed Esempio6b: 6.4; Esercizio6.1–6.3: 6.7 |
+| 7 | Esempio7a–7e: 7.2; Esempio7f: 7.4; Esempio7g: 7.6; Esercizio7.1–7.3: 7.7 |
+| 8 | Patch8a: 8.2; Esempio8a ed Esempio8b: 8.3; Patch8b: 8.4; Esempio8c ed Esempio8d: 8.5 |
+| 9 | vedi `Capitolo9/README.md` |
+| 10 | Patch10a e Patch10b: 10.1; Esempio10a: 10.3; Esempio10b: 10.7; Esempio10c: 10.9; Esercizi/Esercizio1 ed Esercizio2: 10.10 |
+
 ## Versioni del software
 Gli esempi sono stati compilati e verificati il 12 dicembre 2026 su macOS con JUCE 9.0.4 (progetti
 generati con Projucer, standard C++17), Xcode 27 e Max 9.1.2; il codice di rnbo~ è stato esportato con

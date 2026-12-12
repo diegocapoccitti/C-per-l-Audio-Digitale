@@ -59,6 +59,7 @@ ChannelStripAudioProcessorEditor::~ChannelStripAudioProcessorEditor()
 {
     //Look
     setLookAndFeel(nullptr);
+    stopTimer();
 }
 
 void ChannelStripAudioProcessorEditor::createSlider(juce::Slider& knob, std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>& att, juce::String id, juce::String unit)
