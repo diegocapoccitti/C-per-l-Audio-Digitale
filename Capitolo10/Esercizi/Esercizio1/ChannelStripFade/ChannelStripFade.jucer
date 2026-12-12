@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <JUCERPROJECT id="Fd1x9a" name="ChannelStripFade" projectType="audioplug" useAppConfig="0"
-              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1" defines="GENLIB_USE_FLOAT32=1">
+              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1" defines="GENLIB_USE_FLOAT32=1" companyName="Diego Capoccitti" pluginManufacturer="Diego Capoccitti" pluginManufacturerCode="Dcap" pluginCode="C10f" bundleIdentifier="com.diegocapoccitti.ChannelStripFade">
   <MAINGROUP id="AMxfhx" name="ChannelStripFade">
     <GROUP id="{E2059C98-4434-27BC-DDCB-FBE2BD33470A}" name="Source">
       <FILE id="uMXVOv" name="Look.h" compile="0" resource="0" file="Source/Look.h"/>
@@ -383,21 +383,6 @@
         <CONFIGURATION isDebug="1" name="Debug" targetName="ChannelStripFade" headerPath="$(PROJECT_DIR)/../../RNBOcode/rnbo &#10;&#10;$(PROJECT_DIR)/../../RNBOcode/rnbo/common"/>
         <CONFIGURATION isDebug="0" name="Release" targetName="ChannelStripFade" headerPath="$(PROJECT_DIR)/../../RNBOcode/rnbo &#10;&#10;$(PROJECT_DIR)/../../RNBOcode/rnbo/common"/>
       </CONFIGURATIONS>
-      <MODULEPATHS>
-        <MODULEPATH id="juce_audio_basics" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_audio_devices" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_audio_formats" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_audio_plugin_client" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_audio_processors" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_audio_utils" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_core" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_data_structures" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_events" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_graphics" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_gui_basics" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_gui_extra" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_audio_processors_headless" path="../../../../../../../../Applications/JUCE/modules"/>
-      </MODULEPATHS>
     </XCODE_MAC>
   </EXPORTFORMATS>
 </JUCERPROJECT>

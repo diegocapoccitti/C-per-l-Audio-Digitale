@@ -27,7 +27,7 @@ gli esercizi del paragrafo 9.11 si svolgono con un assistente IA e non hanno una
 La Patch 10b corrisponde all'esempio `simple-compressor.maxpat` distribuito con Max (Help → Examples).
 
 ## Versioni del software
-Gli esempi sono stati compilati e verificati l'11 dicembre 2026 su macOS con JUCE 9.0.4 (progetti
+Gli esempi sono stati compilati e verificati il 12 dicembre 2026 su macOS con JUCE 9.0.4 (progetti
 generati con Projucer, standard C++17), Xcode 27 e Max 9.1.2; il codice di rnbo~ è stato esportato con
 RNBO 1.3.3. I progetti dei plugin usano anche il modulo `juce_audio_processors_headless`, richiesto da
 JUCE 9: aprendo con Projucer un progetto creato con una versione precedente, conviene accettare la
@@ -39,6 +39,19 @@ proposta di aggiungere i moduli mancanti.
 3. Fare clic su *Save Project and Open in IDE* (Xcode o Visual Studio) e compilare.
 
 Le cartelle `Builds/` e `JuceLibraryCode/` vengono rigenerate da Projucer e non sono incluse nella repository.
+
+### Nomi e codici dei plugin
+Nel libro alcuni progetti hanno lo stesso nome in più capitoli (per esempio "TEST" nei Capitoli 5–7,
+"EsempioGEN" e "EsempioRNBO" nel Capitolo 8, "ChannelStrip" nel Capitolo 10). Nella repository ogni
+progetto ha invece un nome, un Plugin Code e un bundle ID propri, così più esempi possono essere
+installati insieme senza che un plugin ne sostituisca un altro nella DAW (paragrafo 4.8, esercizio 1).
+Il nome del progetto è quello della cartella o del file `.jucer` (`TEST_5a`, `TEST_6a`, `TEST_6b`,
+`Esercizio1a`, `EsempioGENa`, `ChannelStrip_a`…); le versioni finali conservano il nome usato nel libro
+(`TEST` nell'Esempio 7g, `ChannelStrip` nell'Esempio 10c). Tutti i progetti hanno come produttore
+"Diego Capoccitti" con Plugin Manufacturer Code `Dcap`. Il Plugin Code ha quattro caratteri con una
+sola lettera maiuscola: la prima lettera indica il tipo di progetto, seguita da capitolo ed esempio
+(`T05a` è l'Esempio 5a, `E61b` l'Esercizio 6.1, `C10c` l'Esempio 10c). Chi crea i progetti da sé
+seguendo il libro può usare i nomi del testo, ricordando di dare a ogni plugin un Plugin Code diverso.
 
 ## Come compilare gli esempi dei Capitoli 2 e 3
 Ogni esempio è un programma completo: si apre in un progetto *Command Line Tool* (Xcode) o *Console

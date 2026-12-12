@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<JUCERPROJECT id="WVVtKh" name="ChannelStrip" projectType="audioplug" useAppConfig="0"
-              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1" defines="GENLIB_USE_FLOAT32=1">
-  <MAINGROUP id="AMxfhx" name="ChannelStrip">
+<JUCERPROJECT id="WVVtKh" name="ChannelStrip_a" projectType="audioplug" useAppConfig="0"
+              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1" defines="GENLIB_USE_FLOAT32=1" companyName="Diego Capoccitti" pluginManufacturer="Diego Capoccitti" pluginManufacturerCode="Dcap" pluginCode="C10a" bundleIdentifier="com.diegocapoccitti.ChannelStrip-a">
+  <MAINGROUP id="AMxfhx" name="ChannelStrip_a">
     <GROUP id="{E2059C98-4434-27BC-DDCB-FBE2BD33470A}" name="Source">
       <FILE id="shhUXd" name="RNBO_CodeHandler.h" compile="0" resource="0"
             file="Source/RNBO_CodeHandler.h"/>
@@ -378,24 +378,9 @@
   <EXPORTFORMATS>
     <XCODE_MAC targetFolder="Builds/MacOSX">
       <CONFIGURATIONS>
-        <CONFIGURATION isDebug="1" name="Debug" targetName="ChannelStrip" headerPath="$(PROJECT_DIR)/../../RNBOcode/rnbo &#10;&#10;$(PROJECT_DIR)/../../RNBOcode/rnbo/common"/>
-        <CONFIGURATION isDebug="0" name="Release" targetName="ChannelStrip" headerPath="$(PROJECT_DIR)/../../RNBOcode/rnbo &#10;&#10;$(PROJECT_DIR)/../../RNBOcode/rnbo/common"/>
+        <CONFIGURATION isDebug="1" name="Debug" targetName="ChannelStrip_a" headerPath="$(PROJECT_DIR)/../../RNBOcode/rnbo &#10;&#10;$(PROJECT_DIR)/../../RNBOcode/rnbo/common"/>
+        <CONFIGURATION isDebug="0" name="Release" targetName="ChannelStrip_a" headerPath="$(PROJECT_DIR)/../../RNBOcode/rnbo &#10;&#10;$(PROJECT_DIR)/../../RNBOcode/rnbo/common"/>
       </CONFIGURATIONS>
-      <MODULEPATHS>
-        <MODULEPATH id="juce_audio_basics" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_audio_devices" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_audio_formats" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_audio_plugin_client" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_audio_processors" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_audio_utils" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_core" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_data_structures" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_events" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_graphics" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_gui_basics" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_gui_extra" path="../../../../Applications/JUCE/modules"/>
-        <MODULEPATH id="juce_audio_processors_headless" path="../../../../../../../../Applications/JUCE/modules"/>
-      </MODULEPATHS>
     </XCODE_MAC>
   </EXPORTFORMATS>
 </JUCERPROJECT>
