@@ -122,4 +122,6 @@ private:
     int numOutputs;
     //Param
     std::map<juce::String, int> paramEnum;
+    
+    JUCE_DECLARE_NON_COPYABLE (GenHandler)
 };

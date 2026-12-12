@@ -18,15 +18,8 @@ class RNBOcodeHandler
 public:
     RNBOcodeHandler()
     {
-        //Crea l'oggetto RNBO
-        rnboObj = new RNBO::CoreObject();
-    }
-    
-    ~RNBOcodeHandler()
-    {
-        //Distruggi l'oggetto RNBO
-        delete rnboObj;
-        rnboObj = nullptr;
+        //Crea l'oggetto RNBO: lo smart pointer lo distruggerà insieme al wrapper
+        rnboObj = std::make_unique<RNBO::CoreObject>();
     }
 
     void prepareToPlay(double in_sampleRate, int in_samplesPerBlock)
@@ -54,7 +47,7 @@ public:
 
 private:
     //Oggetto RNBO
-    RNBO::CoreObject* rnboObj;
+    std::unique_ptr<RNBO::CoreObject> rnboObj;
     //numero canali
     int numInputs;
     int numOutputs;

@@ -58,44 +58,49 @@ juce::AudioProcessorValueTreeState::ParameterLayout ChannelStripAudioProcessor::
     //valore dello step
     float step = 0.01f;
     
+    //unità di misura che compariranno a fianco del valore dei parametri
+    auto hz = juce::AudioParameterFloatAttributes().withLabel ("Hz");
+    auto db = juce::AudioParameterFloatAttributes().withLabel ("dB");
+    auto ms = juce::AudioParameterFloatAttributes().withLabel ("ms");
+    
     // creiamo un vettore di unique_ptr<RangedAudioParameter>
     std::vector<std::unique_ptr<juce::RangedAudioParameter>> params;
 
     // Definizione del parametro della frequenza di taglio filtro HP
-    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("freq_hp", 1), "Freq_hp", juce::NormalisableRange<float>(20.0f, 20000.0f, step, skewfactor), 20.f, "Hz"));
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("freq_hp", 1), "Freq_hp", juce::NormalisableRange<float>(20.0f, 20000.0f, step, skewfactor), 20.f, hz));
  
     // Definizione del parametro della frequenza di taglio filtro Bell
-    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("freq_bell", 1), "Freq_bell", juce::NormalisableRange<float>(20.0f, 20000.0f, step, skewfactor), 1000.f, "Hz"));
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("freq_bell", 1), "Freq_bell", juce::NormalisableRange<float>(20.0f, 20000.0f, step, skewfactor), 1000.f, hz));
     
     // Definizione del parametro gain filtro Bell
-    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("gain_bell", 1), "Gain_bell", juce::NormalisableRange<float>(-24.0f, 24.0f, step, 1.f), 0.f, "dB"));
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("gain_bell", 1), "Gain_bell", juce::NormalisableRange<float>(-24.0f, 24.0f, step, 1.f), 0.f, db));
     
     // Definizione del parametro Q filtro Bell
     params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("q_bell", 1), "Q_bell", juce::NormalisableRange<float>(0.01f, 50.0f, step, skewfactor), 1.f));
     
-    // Definizione del parametro della frequenza di taglio filtro HP
-    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("freq_lp", 1), "Freq_lp", juce::NormalisableRange<float>(20.0f, 20000.0f, step, skewfactor), 20000.f, "Hz"));
+    // Definizione del parametro della frequenza di taglio filtro LP
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("freq_lp", 1), "Freq_lp", juce::NormalisableRange<float>(20.0f, 20000.0f, step, skewfactor), 20000.f, hz));
     
     // Definizione del parametro parallel del Compressore
     params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("parallel_mix", 1), "Parallel_mix", juce::NormalisableRange<float>(0.0f, 1.0f, step, 1.f), 1.f));
     
     // Definizione del parametro input gain del Compressore
-    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("input_gain", 1), "Input_gain", juce::NormalisableRange<float>(0.0f, 100.0f, step, 1.f), 0.f, "dB"));
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("input_gain", 1), "Input_gain", juce::NormalisableRange<float>(0.0f, 100.0f, step, 1.f), 0.f, db));
     
     // Definizione del parametro threshold del Compressore
-    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("threshold", 1), "Threshold", juce::NormalisableRange<float>(-100.0f, 10.0f, step, 1.f), -30.f, "dB"));
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("threshold", 1), "Threshold", juce::NormalisableRange<float>(-100.0f, 10.0f, step, 1.f), -30.f, db));
     
     // Definizione del parametro ratio del Compressore
     params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ratio", 1), "Ratio", juce::NormalisableRange<float>(0.0f, 100.0f, step, 1.f), 3.f));
     
     // Definizione del parametro attack del Compressore
-    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("attack", 1), "Attack", juce::NormalisableRange<float>(0.0f, 1000.0f, step, skewfactor), 5.f, "ms"));
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("attack", 1), "Attack", juce::NormalisableRange<float>(0.0f, 1000.0f, step, skewfactor), 5.f, ms));
     
     // Definizione del parametro release del Compressore
-    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("release", 1), "Release", juce::NormalisableRange<float>(0.0f, 1000.0f, step, skewfactor), 50.f, "ms"));
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("release", 1), "Release", juce::NormalisableRange<float>(0.0f, 1000.0f, step, skewfactor), 50.f, ms));
     
     // Definizione del parametro output gain
-    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("output_gain", 1), "Output_gain", juce::NormalisableRange<float>(-60.0f, 12.0f, step, 1.f), 0.f, "dB"));
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("output_gain", 1), "Output_gain", juce::NormalisableRange<float>(-60.0f, 12.0f, step, 1.f), 0.f, db));
     
     // Definizione del parametro Bypass
     params.push_back(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("bypass", 1), "Bypass", false));

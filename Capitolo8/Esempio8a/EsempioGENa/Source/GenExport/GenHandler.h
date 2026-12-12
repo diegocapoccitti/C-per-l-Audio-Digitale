@@ -102,4 +102,6 @@ private:
     //Numeri di input e output
     int numInputs;
     int numOutputs;
+    
+    JUCE_DECLARE_NON_COPYABLE (GenHandler)
 };

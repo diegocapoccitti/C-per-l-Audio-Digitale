@@ -129,4 +129,6 @@ private:
     
     //Mappatura parametri
     std::map<juce::String, int> ParamEnum;
+    
+    JUCE_DECLARE_NON_COPYABLE (GenHandler)
 };
