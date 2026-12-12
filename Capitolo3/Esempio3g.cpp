@@ -14,7 +14,7 @@ class Pianoforte : public StrumentoMusicale
 {
 public:
     void suona() override //notare la keyword OVERRIDE
-{
+    {
         std::cout << "Sto suonando un pianoforte." << std::endl;
     }
 };
@@ -24,7 +24,7 @@ class Chitarra : public StrumentoMusicale
 {
 public:
     void suona() override //notare la keyword OVERRIDE
-{
+    {
         std::cout << "Sto suonando una chitarra." << std::endl;
     }
 };

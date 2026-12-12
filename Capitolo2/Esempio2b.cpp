@@ -6,8 +6,8 @@ int main()
 {
     std::cout << "Hello World!"; //Questo è un altro commento
 
-/* Questo è un
-   commento
-   Su più righe
-   */
+    /* Questo è un
+       commento
+       Su più righe
+       */
 }
