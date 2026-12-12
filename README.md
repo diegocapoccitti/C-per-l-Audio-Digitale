@@ -18,10 +18,12 @@ che corrisponde al percorso della cartella in questa repository.
 | `Capitolo7/` | Esempi 7a–7g (controlli grafici, animazione, GUI del plugin "TEST"), soluzioni degli Esercizi 7.1–7.3 | JUCE + Projucer |
 | `Capitolo8/` | Patch 8a (gen~) e 8b (rnbo~), Esempi 8a–8d (integrazione gen~ e rnbo~ in JUCE) | JUCE, Max 9 |
 | `Capitolo9/` | Esempi 9a–9f: programmare con l'intelligenza artificiale (test, revisione del codice, documentazione) | Compilatore C++ (9a–9d), JUCE (9e), documenti Markdown (9f) |
-| `Capitolo10/` | Patch 10a (filtro biquadratico gen~), Patch 10b (compressore rnbo~), Esempi 10a–10c (plugin ChannelStrip), soluzioni degli Esercizi 10.1 e 10.2 (cartella `Esercizi`) | JUCE, Max |
+| `Capitolo10/` | Patch 10a (filtro biquadratico gen~), Patch 10b (compressore rnbo~), Esempi 10a–10c (plugin ChannelStrip), soluzioni degli esercizi 1 e 2 del paragrafo 10.10 (cartella `Esercizi`) | JUCE, Max |
 
 Il Capitolo 1 (teoria) e il Capitolo 4 (installazione di JUCE e Projucer) non hanno esempi di codice.
-Le soluzioni degli esercizi dei paragrafi 1.6, 4.8 e 8.7 e dell'Esercizio 10.3 sono riportate per intero nel libro.
+Le soluzioni degli esercizi del paragrafo 2.11 sono gli Esempi 2w, 2x e 2y; quella del paragrafo 3.7 è l'Esempio 3h.
+Le soluzioni degli esercizi dei paragrafi 1.6, 4.8 e 8.7 e dell'esercizio 3 del paragrafo 10.10 sono riportate per intero nel libro;
+gli esercizi del paragrafo 9.11 si svolgono con un assistente IA e non hanno una soluzione unica.
 La Patch 10b corrisponde all'esempio `simple-compressor.maxpat` distribuito con Max (Help → Examples).
 
 ## Versioni del software
