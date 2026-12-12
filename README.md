@@ -11,7 +11,7 @@ che corrisponde al percorso della cartella in questa repository.
 
 | Cartella | Contenuto | Requisiti |
 |---|---|---|
-| `Capitolo2/` | Esempi 2a–2y: basi del C++ (un file `.cpp` per esempio; l'Esempio 2h è un piccolo progetto con più file) | Compilatore C++ |
+| `Capitolo2/` | Esempi 2a–2z: basi del C++ (un file `.cpp` per esempio; l'Esempio 2h è un piccolo progetto con più file; l'Esempio 2z, aggiunto per ultimo, accompagna il sottoparagrafo "Operatori e costanti" del 2.5) | Compilatore C++ |
 | `Capitolo3/` | Esempi 3a–3h: programmazione a oggetti; Esempio 3i: mini-progetto che applica guadagno e fade a un file WAV | Compilatore C++ |
 | `Capitolo5/` | Esempio 5a (plugin "TEST"), soluzioni degli Esercizi 5.1–5.3 | JUCE + Projucer |
 | `Capitolo6/` | Esempio 6a (parametri e APVTS), Esempio 6b (listener e `std::atomic`), soluzioni degli Esercizi 6.1–6.3 | JUCE + Projucer |

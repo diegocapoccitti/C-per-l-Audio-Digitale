@@ -48,7 +48,7 @@ public:
 
     void elabora(Blocco& blocco) override {
         for (int i = 0; i < blocco.numCampioni; ++i) {
-            float livello = livelloIn(posizione + i);
+            float livello = guadagnoAlCampione(posizione + i);
             for (float* canale : blocco.canali)
                 canale[i] *= livello;
         }
@@ -56,7 +56,7 @@ public:
     }
 
 private:
-    float livelloIn(int n) const {
+    float guadagnoAlCampione(int n) const {
         if (n < campioniIn)
             return static_cast<float>(n) / campioniIn;
         if (n >= totale - campioniOut)
