@@ -48,7 +48,14 @@ juce::AudioProcessorValueTreeState::ParameterLayout EsempioGENAudioProcessor::cr
 
 void EsempioGENAudioProcessor::parameterChanged(const juce::String& parameterID, float newValue)
 {
-    genObj.setParameter(parameterID, newValue);
+    //Può essere eseguita dal thread dell'interfaccia o dal thread audio: salva solo il valore
+    if (parameterID == "damp")
+        damp = newValue;
+    else if (parameterID == "wetdry")
+        wetdry = newValue;
+    else if (parameterID == "delay")
+        delayTime = newValue;
+    paramsChanged = true;
 }
 
 //==============================================================================
@@ -117,6 +124,11 @@ void EsempioGENAudioProcessor::changeProgramName (int index, const juce::String&
 void EsempioGENAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
     genObj.prepareGen(sampleRate, samplesPerBlock);
+    dampIndex = genObj.getParamIndex("damp");
+    wetdryIndex = genObj.getParamIndex("wetdry");
+    delayIndex = genObj.getParamIndex("delay");
+    //prepareGen() ricrea l'oggetto gen~: gli mandiamo i valori attuali dei parametri
+    paramsChanged = true;
 }
 
 void EsempioGENAudioProcessor::releaseResources()
@@ -153,6 +165,13 @@ bool EsempioGENAudioProcessor::isBusesLayoutSupported (const BusesLayout& layout
 
 void EsempioGENAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midiMessages)
 {
+    //I nuovi valori dei parametri passano all'oggetto gen~ qui, nel thread audio
+    if (paramsChanged.exchange(false))
+    {
+        genObj.setParameter(dampIndex, damp.load());
+        genObj.setParameter(wetdryIndex, wetdry.load());
+        genObj.setParameter(delayIndex, delayTime.load());
+    }
     genObj.perform(buffer, buffer);
 }
 

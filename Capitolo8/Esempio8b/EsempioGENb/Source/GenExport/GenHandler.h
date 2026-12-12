@@ -86,6 +86,18 @@ struct GenHandler
         delay::setparameter(m_cself, paramEnum[paramID], (t_sample)in_paramValue, NULL);
     }
     
+    int getParamIndex(const juce::String& name)
+    {
+        //Indice del parametro gen~ con questo nome (da chiamare fuori dal thread audio)
+        auto it = paramEnum.find(name);
+        jassert(it != paramEnum.end()); //il nome deve coincidere con quello della patch
+        return it != paramEnum.end() ? it->second : 0;
+    }
+    void setParameter(int index, float in_paramValue)
+    {
+        //Versione con l'indice: nessuna stringa, quindi nessuna allocazione nel thread audio
+        delay::setparameter(m_cself, index, (t_param)in_paramValue, NULL);
+    }
     int getNumParameters ()
     {
         return delay::num_params();

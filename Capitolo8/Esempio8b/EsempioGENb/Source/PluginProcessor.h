@@ -65,6 +65,17 @@ private:
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
     
     GenHandler genObj;
+    
+    //Valori dei parametri, scritti da parameterChanged() e letti nel thread audio
+    std::atomic<float> damp { 0.25f };
+    std::atomic<float> wetdry { 0.5f };
+    std::atomic<float> delayTime { 1000.0f };
+    std::atomic<bool> paramsChanged { true };
+    
+    //Indici dei parametri nella patch gen~, ricavati in prepareToPlay()
+    int dampIndex = 0;
+    int wetdryIndex = 0;
+    int delayIndex = 0;
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (EsempioGENAudioProcessor)
 };
