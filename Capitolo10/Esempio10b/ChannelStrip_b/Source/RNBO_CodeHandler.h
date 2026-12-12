@@ -8,6 +8,8 @@
   ==============================================================================
 */
 
+#pragma once
+
 #include <JuceHeader.h>
 #include "RNBO.h"
 
@@ -23,6 +25,7 @@ public:
     ~RNBOcodeHandler()
     {
         //Distruggi l'oggetto RNBO
+        delete rnboObj;
         rnboObj = nullptr;
     }
 

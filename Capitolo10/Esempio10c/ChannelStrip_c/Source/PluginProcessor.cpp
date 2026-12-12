@@ -95,7 +95,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout ChannelStripAudioProcessor::
     params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("release", 1), "Release", juce::NormalisableRange<float>(0.0f, 1000.0f, step, skewfactor), 50.f, "ms"));
     
     // Definizione del parametro output gain
-    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("output_gain", 1), "Output_gain", juce::NormalisableRange<float>(-60.0f, 12.0f, step, 2.f), 0.f, "dB"));
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("output_gain", 1), "Output_gain", juce::NormalisableRange<float>(-60.0f, 12.0f, step, 1.f), 0.f, "dB"));
     
     // Definizione del parametro Bypass
     params.push_back(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("bypass", 1), "Bypass", false));
