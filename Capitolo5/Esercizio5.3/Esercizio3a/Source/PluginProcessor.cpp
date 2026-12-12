@@ -77,8 +77,12 @@ void Esercizio3AudioProcessor::changeProgramName (int index, const juce::String&
 void Esercizio3AudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
     // Calcola il coefficiente per il filtro passa-basso di primo ordine
-    coefficient = (2.0f * juce::MathConstants<float>::pi * cutoffFreq) /
-                  (2.0f * juce::MathConstants<float>::pi * cutoffFreq + sampleRate);
+    float twoPI_cutOff = 2.0f * juce::MathConstants<float>::pi * cutoffFreq;
+    coefficient = twoPI_cutOff /
+                  (twoPI_cutOff + sampleRate);
+    // Azzera la memoria del filtro: la riproduzione riparte da capo
+    previousSample[0] = 0.0f;
+    previousSample[1] = 0.0f;
 }
 
 void Esercizio3AudioProcessor::releaseResources()
